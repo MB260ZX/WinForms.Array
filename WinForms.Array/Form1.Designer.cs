@@ -39,6 +39,7 @@
             label6 = new Label();
             label7 = new Label();
             button2 = new Button();
+            button3 = new Button();
             SuspendLayout();
             // 
             // textBox1
@@ -131,11 +132,22 @@
             button2.UseVisualStyleBackColor = true;
             button2.Click += button2_Click;
             // 
+            // button3
+            // 
+            button3.Location = new Point(555, 308);
+            button3.Name = "button3";
+            button3.Size = new Size(116, 59);
+            button3.TabIndex = 10;
+            button3.Text = "Jagged Array";
+            button3.UseVisualStyleBackColor = true;
+            button3.Click += button3_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(button3);
             Controls.Add(button2);
             Controls.Add(label6);
             Controls.Add(label7);
@@ -166,5 +178,6 @@
         private Label label6;
         private Label label7;
         private Button button2;
+        private Button button3;
     }
 }

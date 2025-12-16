@@ -51,7 +51,7 @@ namespace WinForms.Array
 
         private void button2_Click(object sender, EventArgs e)
         {
-            string[,] data = new string[2 ,3]
+            string[,] data = new string[2, 3]
             {
                 { "Rog ally ", "Z1 Gpu 780M","8c/16t RAM 16 GB DDL5Lp" },
                 { "Rog ally X", "Z1 Gpu 780M","8c/16t RAM 24 GB DDL5Lp" },
@@ -69,6 +69,39 @@ namespace WinForms.Array
             }
             MessageBox.Show(result, "ข้อมูล Rog ally");//แสดงผลลัพธ์ใน MessageBox
             textBox1.Text = result;//แสดงผลลัพธ์ใน TextBox
+        }
+
+        private void button3_Click(object sender, EventArgs e)
+        {// กำหนด Jagged Array
+            int[][] MyArr = new int[][]
+            {
+            new int[] {1,3,5,7,9},
+            new int[] {0,2,4,6},
+            new int[] {11,22}
+            };
+
+            string output = ""; // ตัวแปรสำหรับเก็บผลลัพธ์ทั้งหมด
+
+            // วนลูปภายนอก: วนไปตามแถวต่างๆ ใน MyArr
+            for (int i = 0; i < MyArr.Length; i++)
+            {
+                int[] row = MyArr[i];
+
+                // 1. สร้างข้อความแสดงค่า Array
+                string arrayItems = string.Join(" ", row); // ใช้ string.Join เพื่อรวมตัวเลขในแถวคั่นด้วยช่องว่าง
+
+                // 2. คำนวณผลรวม
+                int sum = row.Sum(); // ใช้ LINQ .Sum() คำนวณผลรวมทันที
+
+                // 3. ประกอบข้อความทั้งหมดของชุดนี้
+                output += $"เริ่มชุดที่ {i + 1}" + Environment.NewLine;
+                output += $"ค่าใน Array ชุดนี้: {arrayItems}" + Environment.NewLine;
+                output += $"ผลรวมของตัวเลขในชุดนี้: {sum}" + Environment.NewLine;
+                output += "---end---" + Environment.NewLine;
+            }
+
+            // แสดงผลลัพธ์ทั้งหมดใน TextBox1
+            textBox1.Text = output;
         }
     }
 }
